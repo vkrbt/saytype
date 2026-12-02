@@ -1,0 +1,6 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {selectRelease}=require('../lib/releases');
+function release(tag,date,extra={}){return {tag_name:tag,published_at:date,prerelease:true,html_url:`https://github.com/vkrbt/saytype/releases/tag/${tag}`,assets:[{state:'uploaded',name:`SayType-${tag}-arm64.dmg`,size:100,url:'ignored',browser_download_url:`https://github.com/vkrbt/saytype/releases/download/${tag}/SayType-arm64.dmg`}],...extra};}
+test('new beta wins over older stable without depending on array order',()=>{assert.equal(selectRelease([release('v1','2026-01-01',{prerelease:false}),release('v2-beta','2026-02-01')]).version,'2-beta')});
+test('draft and missing binaries are never downloaded',()=>{assert.equal(selectRelease([release('v3','2026-03-01',{draft:true}),release('v2','2026-02-01',{assets:[]}),release('v1','2026-01-01')]).version,'1')});
+test('foreign redirect cannot become download',()=>{const r=release('v1','2026-01-01');r.assets[0].browser_download_url='https://evil.example/SayType-arm64.dmg';assert.equal(selectRelease([r]),null)});
+test('empty response is handled',()=>{assert.equal(selectRelease([]),null);assert.equal(selectRelease({}),null)});
