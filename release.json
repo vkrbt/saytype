@@ -1,11 +1,11 @@
 {
   "repository": "vkrbt/saytype",
   "fallback": {
-    "version": "0.3.0-beta.5",
-    "url": "https://github.com/vkrbt/saytype/releases/download/v0.3.0-beta.5/SayType-0.3.0-beta.5-arm64.dmg",
-    "notes": "https://github.com/vkrbt/saytype/releases/tag/v0.3.0-beta.5",
+    "version": "0.3.0-beta.6",
+    "url": "https://github.com/vkrbt/saytype/releases/download/v0.3.0-beta.6/SayType-0.3.0-beta.6-arm64.dmg",
+    "notes": "https://github.com/vkrbt/saytype/releases/tag/v0.3.0-beta.6",
     "bytes": 59194368,
-    "publishedAt": "2026-12-02T20:21:42Z",
+    "publishedAt": "2026-12-03T07:34:57Z",
     "beta": true
   }
 }
