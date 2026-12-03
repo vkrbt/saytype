@@ -1,1 +1,1 @@
-{"name":"saytype-site","private":true,"version":"1.0.0","scripts":{"dev":"node scripts/dev.mjs","test":"node --test tests/*.test.cjs","check":"node --check public/app.js && node --check api/release.js && node --check api/download.js"},"engines":{"node":">=22"}}
+{"name": "saytype-site", "private": true, "version": "1.0.0", "scripts": {"dev": "node scripts/dev.mjs", "test": "node --test tests/*.test.cjs", "check": "node --check public/app.js && node --check api/release.js && node --check api/download.js && node --check api/appcast.js"}, "engines": {"node": ">=22"}}

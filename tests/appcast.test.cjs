@@ -1,0 +1,5 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {selectAppcast}=require('../lib/appcast');
+function release(tag,date){return {tag_name:tag,published_at:date,prerelease:true,assets:['appcast.xml','SayType-arm64.dmg'].map(name=>({name,state:'uploaded',browser_download_url:`https://github.com/vkrbt/saytype/releases/download/${tag}/${name}`}))}}
+test('select latest complete signed beta; ignore drafts and incomplete releases',()=>{const old=release('v1','2026-01-01'),latest=release('v2','2026-02-01'),draft={...release('v3','2026-03-01'),draft:true},incomplete={...release('v4','2026-04-01'),assets:[]};assert.equal(selectAppcast([old,latest,draft,incomplete]),latest.assets[0].browser_download_url)});
+test('reject external and cross-release feeds',()=>{const r=release('v1','2026-01-01');r.assets[0].browser_download_url='https://evil.example/appcast.xml';assert.equal(selectAppcast([r]),null);r.assets[0].browser_download_url='https://github.com/vkrbt/saytype/releases/download/v2/appcast.xml';assert.equal(selectAppcast([r]),null);assert.equal(selectAppcast(null),null)});
